@@ -10,6 +10,18 @@ use App\Core\Router;
 require __DIR__ . '/app/config/config.php';
 require __DIR__ . '/app/helpers.php';
 
+// Forward /api/* to the self-contained JSON API.
+$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+if ($basePath !== '' && $basePath !== '/' && strpos($requestPath, $basePath) === 0) {
+    $requestPath = substr($requestPath, strlen($basePath));
+}
+$requestPath = '/' . trim($requestPath, '/');
+if ($requestPath === '/api' || strpos($requestPath, '/api/') === 0) {
+    require __DIR__ . '/app/views/api/index.php';
+    exit;
+}
+
 $router = new Router();
 
 // The login screen is the default display at /.
