@@ -12,7 +12,7 @@ A PHP application for requesting, tracking, and approving CEIT documents. Studen
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Jndv1515/CEIT-DRAMS C:/xampp/htdocs/DRAMS/ceit-drams
+git clone https://github.com/s0nprem0/CEIT-DRAMS C:/xampp/htdocs/DRAMS/ceit-drams
 ```
 
 ### 2. Create the database
@@ -108,13 +108,17 @@ ceit-drams/
 
 1. Add a method to a controller in `app/controllers/`. For example, `/requests` is handled by `RequestController::index()` in `app/controllers/RequestController.php`.
 2. Register the route in `index.php`, with the matching `use App\Controllers\RequestController;` import:
+
    ```php
    $router->get('/requests', [RequestController::class, 'index']);
    ```
+
 3. Create the view under `app/views/` and pass its path to `view()`. Pass the layout explicitly to use the dashboard sidebar:
+
    ```php
    $this->view('requests/index', ['title' => 'Requests'], 'layouts/dashboard');
    ```
+
    `view()` uses `layouts/main` when no layout argument is given.
 
 ## Routes
